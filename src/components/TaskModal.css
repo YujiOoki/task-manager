@@ -1,0 +1,253 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  animation: modal-fade-in 0.2s ease-out;
+}
+
+@keyframes modal-fade-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.task-title-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+  padding: 0;
+}
+.task-title-input:focus {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-close-modal {
+  color: var(--text-muted);
+}
+.btn-close-modal:hover {
+  color: var(--text-color);
+}
+
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.form-group input[type="date"] {
+  width: fit-content;
+}
+
+.subtasks-section h4 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.add-subtask {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.add-subtask input {
+  flex: 1;
+}
+
+.subtask-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.subtask-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.subtask-item:hover {
+  border-color: var(--surface-border);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.subtask-item.completed {
+  opacity: 0.7;
+}
+.subtask-item.completed .subtask-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.subtask-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.75rem;
+}
+
+.text-success { color: var(--success); }
+.text-muted { color: var(--text-muted); }
+
+.form-group-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-group-row .form-group {
+  flex: 1;
+  min-width: 140px;
+}
+
+.subtask-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-right: 0.5rem;
+}
+
+.subtask-title-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  padding: 0;
+  width: 100%;
+}
+.subtask-title-input:focus {
+  border-bottom-color: var(--primary);
+  outline: none;
+  background: transparent;
+}
+
+.subtask-estimated {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.subtask-estimated input {
+  width: 60px;
+  padding: 0.1rem 0.25rem;
+  font-size: 0.75rem;
+}
+
+.time-estimated {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.text-danger { color: #fca5a5; }
+
+.subtask-timer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.time-display {
+  font-family: monospace;
+  font-size: 1.1rem;
+  min-width: 60px;
+  text-align: right;
+}
+
+.btn-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--success);
+}
+.btn-timer:hover {
+  background: rgba(16, 185, 129, 0.4);
+}
+.btn-timer.is-running {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--danger);
+}
+.btn-timer.is-running:hover {
+  background: rgba(239, 68, 68, 0.4);
+}
+
+.btn-delete-subtask {
+  color: var(--text-muted);
+}
+.btn-delete-subtask:hover {
+  color: var(--danger);
+}
+
+.modal-footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--surface-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-delete-task {
+  color: var(--danger);
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  background: transparent;
+}
+.btn-delete-task:hover {
+  background: var(--danger-bg);
+}

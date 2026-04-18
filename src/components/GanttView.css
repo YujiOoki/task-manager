@@ -1,0 +1,139 @@
+.gantt-view-container {
+  flex: 1;
+  margin: 1.5rem;
+  overflow: hidden; /* Hide outer scroll */
+  display: flex;
+  flex-direction: column;
+}
+
+.gantt-scroll-area {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.p-4 { padding: 1rem; }
+.text-center { text-align: center; }
+
+.gantt-header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.gantt-task-column {
+  width: 200px;
+  min-width: 200px;
+  max-width: 200px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-right: 1px solid var(--surface-border);
+  position: sticky;
+  left: 0;
+  background: inherit;
+  z-index: 11;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gantt-timeline-column {
+  flex: 1;
+  display: flex;
+  position: relative;
+}
+
+.gantt-day-cell {
+  flex: 1;
+  min-width: 30px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-right: 1px solid rgba(255,255,255,0.05);
+  padding: 0.25rem 0;
+}
+.gantt-day-cell.today {
+  color: var(--primary);
+  font-weight: bold;
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.gantt-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.gantt-row {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  background: var(--surface);
+  transition: background 0.2s;
+}
+.gantt-row:hover {
+  background: var(--surface-hover);
+}
+.gantt-row .gantt-task-column {
+  font-weight: 500;
+  color: var(--text-color);
+  font-size: 0.9rem;
+}
+
+.gantt-grid {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  pointer-events: none;
+}
+.gantt-grid-cell {
+  flex: 1;
+  min-width: 30px;
+  border-right: 1px solid rgba(255,255,255,0.02);
+}
+
+.gantt-bar {
+  position: absolute;
+  height: 10px;
+  border-radius: 5px;
+  top: 6px;
+}
+
+.planned-bar {
+  background: rgba(148, 163, 184, 0.5); /* Gray for planned */
+  border: 1px dashed rgba(255,255,255,0.3);
+}
+
+.actual-bar {
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.actual-bar.gantt-delayed {
+  background: var(--danger);
+  box-shadow: 0 0 8px var(--danger);
+}
+
+.actual-bar.gantt-done {
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+.actual-bar.gantt-on-hold {
+  background: var(--warning);
+  box-shadow: 0 0 8px var(--warning);
+}
+
+.actual-bar.gantt-cancelled {
+  background: var(--text-muted);
+  box-shadow: 0 0 8px var(--text-muted);
+}
+
+.actual-bar.gantt-todo {
+  background: var(--status-todo);
+  box-shadow: 0 0 8px var(--status-todo);
+}
